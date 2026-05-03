@@ -1,0 +1,48 @@
+services:
+  mysqlnew:
+    image: nizar2004/travelo_private:mysql-1.0
+    container_name: mysqlnew
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: travelo
+    ports:
+      - "3307:3306"
+    networks:
+      - network1
+    volumes:
+      - mysqlvol:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  travelo_backend:
+    image: nizar2004/travelo_private:backend-1.2
+    container_name: travelo_backend
+    ports:
+      - "8080:8080"
+    networks:
+      - network1
+    depends_on:
+      mysqlnew:
+        condition: service_healthy
+    restart: always
+
+  travelo_frontend:
+    image: nizar2004/travelo_private:frontend-1.0
+    container_name: travelo_frontend
+    ports:
+      - "3000:80"
+    networks:
+      - network1
+    depends_on:
+      - travelo_backend
+
+volumes:
+  mysqlvol:
+    driver: local
+
+networks:
+  network1:
+    driver: bridge

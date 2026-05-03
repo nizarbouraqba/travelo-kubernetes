@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Maven
+target/
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+*.jar
+*.war
+
+# Environment
+.env
+.env.local
+
+# Documentation
+README.md
+*.md
+
+# Node (si votre frontend est dans le même repo)
+node_modules/
+travelo_frontend/
+
+# Autres
+.dockerignore
+Dockerfile
+docker-compose.yml
